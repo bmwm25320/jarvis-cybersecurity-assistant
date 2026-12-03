@@ -34,7 +34,7 @@ flowchart LR
 
 - **No Taskbar Window:** `jarvis.exe` runs without a traditional taskbar window button. Instead, it anchors to the **Windows System Tray** (bottom-right corner next to the clock).
 - **Automatic Tray Promotion (`wintray.mjs`):** On Windows, `sidekick.mjs` locates the `jarvis.exe` entry under `HKCU\Control Panel\NotifyIconSettings` and writes `IsPromoted = 1`, promoting the tray icon out of the `^` overflow menu so it remains visible in the corner.
-- **Floating Always-On-Top Companion:** An always-on-top transparent overlay renders the Jarvis avatar in pill (`notch: "off"`), capsule (`"drop"`), or cursor-following mode, toggled globally with **`Ctrl + Shift + S`**.
+- **Floating Always-On-Top Companion:** An always-on-top transparent overlay renders the Jarvis avatar in top-center capsule (`notch: "drop"`, default here for clear visibility), cursor-pill (`"off"`), or notch (`"spread"`) mode, toggled globally with **`Ctrl + Shift + S`**.
 
 ---
 
@@ -81,9 +81,10 @@ Animations are coordinated in real time via JSON UI events sent from `sidekick.m
 
 ---
 
-## Keyboard Shortcuts
+## Keyboard Shortcuts & Wake Word
 
-- **Quick tap `Left Ctrl + Left Alt`:** Start/stop hands-free **Live Mode**
+- **Say `"Hey Jarvis"` (`wakeWord: true`):** Hands-free wake activation into real-time Live Mode (avoids Windows shortcut collisions)
+- **Quick tap `Left Ctrl + Left Alt`:** Start/stop hands-free **Live Mode** (avoid `Right Alt` / `AltGr` or holding extra keys)
 - **Hold `Left Ctrl + Left Alt` (and circle on screen):** Push-to-talk + screen region highlight capture
 - **Quick tap `Ctrl + Shift`:** Open Type-to-Ask input bar
 - **`Ctrl + Shift + A`:** Capture rectangular screen region

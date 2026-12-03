@@ -97,7 +97,7 @@ async def _stream_edge_pcm(text: str, voice: str, ws: WebSocket) -> bool:
     if voice not in VALID_EDGE_VOICES:
         voice = DEFAULT_VOICE
 
-    comm = edge_tts.Communicate(text, voice, rate="+14%", connector=_get_edge_connector())
+    comm = edge_tts.Communicate(text, voice, rate="+16%", connector=_get_edge_connector())
     codec = av.CodecContext.create("mp3", "r")
     resampler = av.AudioResampler(format="s16", layout="mono", rate=SAMPLE_RATE)
     pending = bytearray()
@@ -144,9 +144,9 @@ async def _stream_edge_pcm(text: str, voice: str, ws: WebSocket) -> bool:
 async def _warmup_edge():
     async def _run():
         try:
-            comm = edge_tts.Communicate("Ok.", DEFAULT_VOICE, rate="+14%", connector=_get_edge_connector())
+            comm = edge_tts.Communicate("Ok.", DEFAULT_VOICE, rate="+16%", connector=_get_edge_connector())
             async for _ in comm.stream():
-                break
+                pass
         except Exception:
             pass
     asyncio.create_task(_run())

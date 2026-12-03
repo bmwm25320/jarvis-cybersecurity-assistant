@@ -14,7 +14,7 @@
     "default": "off",
     "backup1": "off"
   },
-  "notch": "off",
+  "notch": "drop",
   "keys": {
     "talk": ["control", "option"],
     "summon": "Control+Shift+KeyS",
@@ -26,7 +26,7 @@
   "listenEvery": false,
   "listenSecs": 3,
   "lite": false,
-  "wakeWord": false,
+  "wakeWord": true,
   "size": "default",
   "look": "jarvis",
   "voiceMode": "live",
