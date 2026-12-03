@@ -16,7 +16,7 @@
   },
   "notch": "drop",
   "keys": {
-    "talk": ["control", "option"],
+    "talk": ["control", "shift"],
     "summon": "Control+Shift+KeyS",
     "snap": "Control+Shift+KeyA",
     "list": "Control+Shift+KeyL"

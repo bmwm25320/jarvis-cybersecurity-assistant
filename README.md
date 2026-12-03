@@ -84,9 +84,9 @@ Animations are coordinated in real time via JSON UI events sent from `sidekick.m
 ## Keyboard Shortcuts & Wake Word
 
 - **Say `"Hey Jarvis"` (`wakeWord: true`):** Hands-free wake activation into real-time Live Mode (avoids Windows shortcut collisions)
-- **Quick tap `Left Ctrl + Left Alt`:** Start/stop hands-free **Live Mode** (avoid `Right Alt` / `AltGr` or holding extra keys)
-- **Hold `Left Ctrl + Left Alt` (and circle on screen):** Push-to-talk + screen region highlight capture
-- **Quick tap `Ctrl + Shift`:** Open Type-to-Ask input bar
+- **Quick tap `Left Ctrl + Left Shift`:** Start/stop hands-free **Live Mode** (switched from `Ctrl + Alt` to avoid Windows `AltGr` / third-party hotkey collisions)
+- **Hold `Left Ctrl + Left Shift` (and circle on screen):** Push-to-talk + screen region highlight capture
+- **Quick tap `Ctrl + Alt`:** Open Type-to-Ask input bar
 - **`Ctrl + Shift + A`:** Capture rectangular screen region
 - **`Ctrl + Shift + S`:** Show or hide JARVIS overlay
 - **`Ctrl + Shift + L`:** Toggle reminders & lists
