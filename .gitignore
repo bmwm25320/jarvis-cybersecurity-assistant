@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+settings.json
+memory.json
+security_audit.jsonl
+cyber_report.html
+quarantine/
+sessions/
+logs/

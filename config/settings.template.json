@@ -1,0 +1,44 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "sound": true,
+  "allowActions": true,
+  "skipAllow": false,
+  "voice": true,
+  "backups": true,
+  "fallbacks": [
+    "gemini:gemini-3.1-flash-lite",
+    ""
+  ],
+  "efforts": {
+    "default": "off",
+    "backup1": "off"
+  },
+  "notch": "off",
+  "keys": {
+    "talk": ["control", "option"],
+    "summon": "Control+Shift+KeyS",
+    "snap": "Control+Shift+KeyA",
+    "list": "Control+Shift+KeyL"
+  },
+  "muteWhileTalking": true,
+  "autoListen": true,
+  "listenEvery": false,
+  "listenSecs": 3,
+  "lite": false,
+  "wakeWord": false,
+  "size": "default",
+  "look": "jarvis",
+  "voiceMode": "live",
+  "liveVoice": "Charon",
+  "liveModel": "gemini-3.8-live",
+  "replies": "voice",
+  "speechLang": "en",
+  "tts": "voicestudio",
+  "studioSpeak": "full",
+  "studioVoices": {
+    "jarvis": "en-GB-RyanNeural"
+  },
+  "morningBrief": false,
+  "briefTodoist": false
+}
