@@ -1,0 +1,26 @@
+{
+  "creatorName": "Sumit",
+  "role": "Creator & Lead Developer",
+  "projectName": "JARVIS Personal AI & Cybersecurity Assistant",
+  "tagline": "Local-first voice companion & 11-module personal defense suite",
+  "bio": "Built and customized by Sumit for STEAM Fest & Tech Carnival — combining neural voice synthesis, Second Brain workflows, and real-time Windows cybersecurity protection.",
+  "github": "https://github.com/bmwm25320/jarvis-cybersecurity-assistant",
+  "website": "",
+  "credits": [
+    {
+      "name": "Sumit",
+      "role": "Creator, Voice Bridge, Cybersecurity Shield & Standalone Console",
+      "link": "https://github.com/bmwm25320"
+    },
+    {
+      "name": "EricTechPro/jarvis",
+      "role": "Upstream Jarvis Desktop Runtime",
+      "link": "https://github.com/EricTechPro/jarvis"
+    },
+    {
+      "name": "Microsoft Edge Neural + NVIDIA Parakeet TDT",
+      "role": "Speech Synthesis & Local ONNX Speech Recognition",
+      "link": ""
+    }
+  ]
+}

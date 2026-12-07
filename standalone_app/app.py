@@ -16,13 +16,21 @@ from pathlib import Path
 
 import av
 import edge_tts
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel
 import uvicorn
 
-sys.path.insert(0, r"C:\Users\Sumit\Jarvis\cyber_shield")
+_THIS_DIR = Path(__file__).resolve().parent
+_JARVIS_ROOT = _THIS_DIR.parent
+if not (_JARVIS_ROOT / "cyber_shield").exists():
+    _JARVIS_ROOT = Path(os.environ.get("JARVIS_HOME", Path.home() / "Jarvis"))
+sys.path.insert(0, str(_JARVIS_ROOT / "cyber_shield"))
+sys.path.insert(0, str(_JARVIS_ROOT / "voice_bridge"))
 import shield  # noqa: E402
+from creator_profile import load_creator, render_creator_html, save_creator  # noqa: E402
+
+DEFAULT_SHIELD_FILE = str((_JARVIS_ROOT / "cyber_shield" / "shield.py").resolve())
 
 HOST = "127.0.0.1"
 PORT = 3910
@@ -154,6 +162,7 @@ HTML_UI = """<!doctype html>
       <button onclick="runGet('/api/audit-pc', 'Host security audit complete.')">Full PC Audit</button>
       <button class="sec" onclick="runGet('/api/scan-startup', 'Startup persistence scan complete.')">Startup Scan</button>
       <button class="sec" onclick="runGet('/api/verify-log', 'Audit log hash chain verified.')">Verify Hash Ledger</button>
+      <button class="sec" onclick="location.href='/creator'">Creator &amp; Credits</button>
       <button class="sec" onclick="startVoice()">Voice Command</button>
     </div>
   </header>
@@ -198,7 +207,7 @@ HTML_UI = """<!doctype html>
         </div>
         <div>
           <label>File Malware &amp; Entropy Check</label>
-          <input id="fileIn" value="C:\\Users\\Sumit\\Jarvis\\cyber_shield\\shield.py" placeholder="Absolute file path" />
+          <input id="fileIn" value="__DEFAULT_SHIELD_FILE__" placeholder="Absolute file path" />
           <button onclick="runPost('/api/check-file', {path: val('fileIn')}, 'File inspection finished.')">Inspect File</button>
         </div>
       </div>
@@ -298,7 +307,29 @@ function startVoice() {
 
 @app.get("/", response_class=HTMLResponse)
 def index():
-    return HTMLResponse(HTML_UI)
+    import html as _html
+    creator = load_creator()
+    page = HTML_UI.replace("__DEFAULT_SHIELD_FILE__", _html.escape(DEFAULT_SHIELD_FILE, quote=True))
+    page = page.replace(
+        "Built by <strong>Sumit</strong>",
+        f"Built by <strong>{_html.escape(creator['creatorName'])}</strong>",
+    )
+    return HTMLResponse(page)
+
+
+@app.get("/creator", response_class=HTMLResponse)
+def creator_page():
+    return HTMLResponse(render_creator_html(load_creator(), back_href="/"))
+
+
+@app.get("/api/creator")
+def api_get_creator():
+    return load_creator()
+
+
+@app.post("/api/creator")
+async def api_save_creator(request: Request):
+    return save_creator(await request.json())
 
 
 @app.get("/health")

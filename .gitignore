@@ -2,10 +2,15 @@ __pycache__/
 *.py[cod]
 *.log
 .env
+.venv/
+Data/
 settings.json
+creator.json
 memory.json
 security_audit.jsonl
 cyber_report.html
 quarantine/
 sessions/
 logs/
+dist/
+build/

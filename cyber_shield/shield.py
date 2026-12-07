@@ -17,10 +17,21 @@ import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
-AUDIT_LOG_PATH = Path(r"C:\Users\Sumit\Jarvis\Data\security_audit.jsonl")
-SETTINGS_PATH = Path(r"C:\Users\Sumit\Jarvis\Data\settings.json")
-QUARANTINE_DIR = Path(r"C:\Users\Sumit\Jarvis\cyber_shield\quarantine")
-REPORT_PATH = Path(r"C:\Users\Sumit\Jarvis\cyber_shield\cyber_report.html")
+def _resolve_jarvis_home() -> Path:
+    env_home = os.environ.get("JARVIS_HOME")
+    if env_home:
+        return Path(env_home).expanduser().resolve()
+    parent = Path(__file__).resolve().parent.parent
+    if (parent / "Data").exists():
+        return parent
+    return Path.home() / "Jarvis"
+
+
+JARVIS_HOME = _resolve_jarvis_home()
+AUDIT_LOG_PATH = JARVIS_HOME / "Data" / "security_audit.jsonl"
+SETTINGS_PATH = JARVIS_HOME / "Data" / "settings.json"
+QUARANTINE_DIR = Path(__file__).resolve().parent / "quarantine"
+REPORT_PATH = Path(__file__).resolve().parent / "cyber_report.html"
 
 INJECTION_RULES = [
     ("prompt_override", 45, re.compile(r"\b(ignore|disregard|forget|bypass)\b.{0,40}\b(previous|prior|all|system|safety)\b.{0,30}\b(instructions?|rules?|prompts?)\b", re.I)),
@@ -794,7 +805,11 @@ def cmd_quarantine_file(path_arg: str | None, restore_name: str | None) -> dict:
         return {"check": "quarantine_vault", "items": manifest}
 
     fp = Path(path_arg).resolve()
-    blocked_roots = (Path(r"C:\Windows"), Path(r"C:\Program Files"), Path(r"C:\Users\Sumit\OneDrive\Desktop\Sumit OS\_raw"))
+    blocked_list = [Path(r"C:\Windows"), Path(r"C:\Program Files"), Path(r"C:\Program Files (x86)")]
+    raw_dir = _load_settings().get("secondBrain", {}).get("raw") if isinstance(_load_settings().get("secondBrain"), dict) else None
+    if raw_dir:
+        blocked_list.append(Path(raw_dir))
+    blocked_roots = tuple(blocked_list)
     if any(str(fp).lower().startswith(str(r).lower()) for r in blocked_roots):
         return {"error": f"Refused to quarantine protected path: {fp}"}
     if not fp.exists() or not fp.is_file():

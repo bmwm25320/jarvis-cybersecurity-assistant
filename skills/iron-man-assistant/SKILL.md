@@ -17,9 +17,9 @@ Follow these workflows when asked for daily tasks, research, timers, or building
      `Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile -Command "Start-Sleep -Seconds <SECONDS>; 1..3 | ForEach-Object { [console]::beep(1000,300); Start-Sleep -Milliseconds 150 }; Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show(''<LABEL>'',''JARVIS Timer'')"'`
    - For dated tasks or recurring daily reminders, use `remember_commitment` or `schedule_job`.
 
-3. **Files, Explorer & Second Brain (`Sumit OS`):**
-   - You already have built-in access to `Sumit OS`, Desktop, Downloads, and Windows via `read_file`, `write_file`, `list_files`, `search_files`, `open`, `act_in_app`, and `run_command`. Use these built-in tools directly instead of trying to install external `npx` filesystem MCP servers.
-   - Follow `Sumit OS/AGENTS.md`: never edit `_raw/`, keep `_context/` text-only, and organize write-ups in `_research/`.
+3. **Files, Explorer & Second Brain:**
+   - You already have built-in access to the configured Second Brain folder, Desktop, Downloads, and Windows via `read_file`, `write_file`, `list_files`, `search_files`, `open`, `act_in_app`, and `run_command`. Use these built-in tools directly instead of trying to install external `npx` filesystem MCP servers.
+   - Follow your Second Brain `AGENTS.md`: never edit `_raw/`, keep `_context/` text-only, and organize write-ups in `_research/`.
 
 4. **Building, Focus & Voice Efficiency:**
    - For building apps, websites, scripts, or deep reports, dispatch a background agent via `send_agent` (or write and run locally with `write_file` and `run_command` for quick scripts).

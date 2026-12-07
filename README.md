@@ -4,6 +4,39 @@ A local-first **JARVIS** desktop AI companion upgraded with an **unlimited local
 
 ---
 
+## Quick One-Command Install (Windows 10/11)
+
+Run this single command in Windows PowerShell to install the Jarvis desktop runtime, isolated Python environment, Voice Bridge, 11-Module Cybersecurity Shield, Standalone Cyber Console, and Creator Credits section:
+
+```powershell
+irm https://raw.githubusercontent.com/bmwm25320/jarvis-cybersecurity-assistant/main/install.ps1 | iex
+```
+
+Or using `curl.exe`:
+
+```powershell
+curl.exe -fsSL https://raw.githubusercontent.com/bmwm25320/jarvis-cybersecurity-assistant/main/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
+```
+
+To uninstall extensions and shortcuts:
+
+```powershell
+& "$env:USERPROFILE\Jarvis\scripts\uninstall.ps1"
+```
+
+---
+
+## Creator Credits & Bio Section
+
+JARVIS includes a dedicated **Creator & Credits** profile (`Data/creator.json`, initialized from [config/creator.template.json](config/creator.template.json)):
+
+- **From the System Tray:** Right-click the JARVIS tray icon and select **Creator & Credits…** to open the dark-mode profile & credits page (`http://127.0.0.1:3900/creator`).
+- **From the Standalone Cyber Console:** Click **Creator & Credits** in the header (`http://127.0.0.1:3910/creator`).
+- **Editable Bio & Credits:** Click **Edit Creator Info** on the page to update your name, role, tagline, bio, GitHub/website links, and contributor credits directly in `Data/creator.json`.
+- **Voice & Chat Awareness:** Asking JARVIS *"Who made you?"* or *"Show creator credits"* reads your live `Data/creator.json` via `about_jarvis`.
+
+---
+
 ## How JARVIS Works (System Architecture)
 
 JARVIS operates as a four-process Windows desktop architecture paired with local Python extensions:
@@ -94,7 +127,7 @@ Animations are coordinated in real time via JSON UI events sent from `sidekick.m
 
 ---
 
-## Setup & Usage
+## Manual Setup & Usage
 
 1. **Install Python dependencies (Python 3.11+):**
    ```powershell
@@ -104,12 +137,12 @@ Animations are coordinated in real time via JSON UI events sent from `sidekick.m
    ```powershell
    python voice_bridge/server.py
    ```
-   Verify health at `http://127.0.0.1:3900/health` (`{"status":"ok"}`).
+   Verify health at `http://127.0.0.1:3900/health` (`{"status":"ok"}`) and Creator Credits at `http://127.0.0.1:3900/creator`.
 3. **Run any Cybersecurity Shield check directly:**
    ```powershell
    python cyber_shield/shield.py audit-pc
    python cyber_shield/shield.py check-url --url "http://g00gle-login.xyz/verify"
    python cyber_shield/shield.py verify-log
    ```
-4. **Install Skills into Jarvis:**
-   Copy the folders inside `skills/` into `C:\Users\<USER>\Jarvis\Skills\` and merge desired options from `config/settings.template.json` into `C:\Users\<USER>\Jarvis\Data\settings.json`.
+4. **Install Skills & Config into Jarvis:**
+   Copy the folders inside `skills/` into `%USERPROFILE%\Jarvis\Skills\`, merge desired options from `config/settings.template.json` into `%USERPROFILE%\Jarvis\Data\settings.json`, and copy `config/creator.template.json` to `%USERPROFILE%\Jarvis\Data\creator.json`.

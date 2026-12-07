@@ -14,7 +14,7 @@ Jarvis is a local-first personal AI assistant upgraded into an **11-Module Perso
 | 6 | **File Malware & Spoof Inspector** | `check-file --path ...` | Computes SHA-256, Shannon entropy (packed binaries), magic-byte vs extension spoofs (`.pdf` containing PE `MZ`), double extensions, and Mark-of-the-Web. |
 | 7 | **SSL/TLS Certificate Inspector** | `check-tls --host ...` | Inspects live TLS protocol (`TLSv1.3`), cipher suite strength, issuer, SANs, and expiry days. |
 | 8 | **Zero-Knowledge Password Shield** | `check-password` / `gen-pass` | Calculates entropy bits & offline brute-force crack time without storing raw passwords, plus CSPRNG password generation. |
-| 9 | **Forensic Quarantine Vault** | `quarantine-file` | Safely isolates suspicious files in `C:\Users\Sumit\Jarvis\cyber_shield\quarantine` with SHA-256 manifest & restore support. |
+| 9 | **Forensic Quarantine Vault** | `quarantine-file` | Safely isolates suspicious files in `%USERPROFILE%\Jarvis\cyber_shield\quarantine` with SHA-256 manifest & restore support. |
 | 10 | **Host & Jarvis Posture Audit** | `audit-pc` | Checks Windows Defender real-time protection, Domain/Private/Public Firewall profiles, TCP listening ports, confirmation gate (`skipAllow: false`), and read-only `_raw/` vault. |
 | 11 | **Tamper-Evident Audit Ledger & Console** | `verify-log` / `report` | Verifies the SHA-256 hash chain in `security_audit.jsonl` and generates the visual HTML console (`cyber_report.html`). |
 
@@ -33,7 +33,7 @@ Jarvis is a local-first personal AI assistant upgraded into an **11-Module Perso
    > *"Jarvis, check the SSL certificate for `google.com`, then verify your SHA-256 security audit log to prove zero tampering."*
 
 ## Key Files
-- Engine: `C:\Users\Sumit\Jarvis\cyber_shield\shield.py`
-- Skill: `C:\Users\Sumit\Jarvis\Skills\cybersecurity-shield\SKILL.md`
-- Audit Ledger: `C:\Users\Sumit\Jarvis\Data\security_audit.jsonl`
-- HTML Security Console: `C:\Users\Sumit\Jarvis\cyber_shield\cyber_report.html`
+- Engine: `%USERPROFILE%\Jarvis\cyber_shield\shield.py`
+- Skill: `%USERPROFILE%\Jarvis\Skills\cybersecurity-shield\SKILL.md`
+- Audit Ledger: `%USERPROFILE%\Jarvis\Data\security_audit.jsonl`
+- HTML Security Console: `%USERPROFILE%\Jarvis\cyber_shield\cyber_report.html`
