@@ -14,6 +14,14 @@ import sys
 import wave
 from pathlib import Path
 
+if sys.stdout is None or sys.stderr is None:
+    _log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "console.log")
+    _log_f = open(_log_path, "a", encoding="utf-8", buffering=1)
+    if sys.stdout is None:
+        sys.stdout = _log_f
+    if sys.stderr is None:
+        sys.stderr = _log_f
+
 import av
 import edge_tts
 from fastapi import FastAPI, HTTPException, Request
@@ -403,4 +411,4 @@ async def api_speak(req: SpeakReq):
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host=HOST, port=PORT, log_level="warning")
+    uvicorn.run(app, host=HOST, port=PORT, log_level="warning", log_config=None)

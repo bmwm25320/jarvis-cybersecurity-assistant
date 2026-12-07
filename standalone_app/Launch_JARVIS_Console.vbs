@@ -36,24 +36,27 @@ Function ResolvePythonW()
 End Function
 
 Function ConsoleReady()
+    On Error Resume Next
     Dim http
     Set http = CreateObject("WinHttp.WinHttpRequest.5.1")
     http.SetTimeouts 200, 200, 200, 200
     Err.Clear
     http.Open "GET", "http://127.0.0.1:3910/health", False
     http.Send
-    If Err.Number = 0 And http.Status = 200 Then
-        ConsoleReady = True
-    Else
-        ConsoleReady = False
+    If Err.Number = 0 Then
+        If http.Status = 200 Then
+            ConsoleReady = True
+            Exit Function
+        End If
     End If
+    ConsoleReady = False
 End Function
 
 If Not ConsoleReady() Then
     PyExe = ResolvePythonW()
     WshShell.Run """" & PyExe & """ """ & AppPy & """", 0, False
     Dim i
-    For i = 1 To 100
+    For i = 1 To 200
         WScript.Sleep 100
         If ConsoleReady() Then Exit For
     Next

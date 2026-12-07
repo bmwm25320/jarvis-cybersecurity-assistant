@@ -33,17 +33,20 @@ Function ResolvePythonW()
 End Function
 
 Function BridgeReady()
+    On Error Resume Next
     Dim http
     Set http = CreateObject("WinHttp.WinHttpRequest.5.1")
     http.SetTimeouts 200, 200, 200, 200
     Err.Clear
     http.Open "GET", "http://127.0.0.1:3900/health", False
     http.Send
-    If Err.Number = 0 And http.Status = 200 Then
-        BridgeReady = True
-    Else
-        BridgeReady = False
+    If Err.Number = 0 Then
+        If http.Status = 200 Then
+            BridgeReady = True
+            Exit Function
+        End If
     End If
+    BridgeReady = False
 End Function
 
 If Not BridgeReady() Then
