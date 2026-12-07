@@ -95,6 +95,18 @@ replaceOnce(
   "onMenu credits handler"
 );
 
+// 5. Open panel & summon Jarvis when Start_Jarvis.vbs writes Data/.open-panel
+replaceOnce(
+  '  } else if (m3.type === "ui_ready") {\n',
+  '  } else if (m3.type === "ui_ready") {\n    globalThis.__jarvisUiReady = true;\n',
+  "track ui_ready for launcher open trigger"
+);
+replaceOnce(
+  'setInterval(() => desk.tick(), 1e3).unref?.();',
+  'setInterval(() => desk.tick(), 1e3).unref?.();\nsetInterval(() => {\n  if (!globalThis.__jarvisUiReady) return;\n  const trig = path11.join(DIR, ".open-panel");\n  if (fs17.existsSync(trig)) {\n    try { fs17.unlinkSync(trig); } catch {}\n    ui({ kind: "summon", show: true });\n    openPanel("home");\n  }\n}, 350).unref?.();',
+  "watch .open-panel trigger"
+);
+
 if (changed > 0) {
   fs.writeFileSync(target, src, "utf8");
   console.log(`[patch_sidecar] Updated ${target} (${changed} changes).`);

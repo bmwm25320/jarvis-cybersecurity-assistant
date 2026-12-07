@@ -49,6 +49,27 @@ Function BridgeReady()
     BridgeReady = False
 End Function
 
+Sub SignalOpenPanel()
+    On Error Resume Next
+    Dim dataDir, f
+    dataDir = JarvisHome & "\Data"
+    If Not Fso.FolderExists(dataDir) Then Fso.CreateFolder dataDir
+    Set f = Fso.CreateTextFile(dataDir & "\.open-panel", True)
+    If Not f Is Nothing Then f.Close
+End Sub
+
+Function IsJarvisRunning()
+    On Error Resume Next
+    Dim wmi, procs
+    Set wmi = GetObject("winmgmts:\\.\root\cimv2")
+    Set procs = wmi.ExecQuery("SELECT ProcessId FROM Win32_Process WHERE Name='jarvis.exe'")
+    If Err.Number = 0 And procs.Count > 0 Then
+        IsJarvisRunning = True
+    Else
+        IsJarvisRunning = False
+    End If
+End Function
+
 If Not BridgeReady() Then
     PyExe = ResolvePythonW()
     WshShell.Run """" & PyExe & """ """ & ServerPy & """", 0, False
@@ -59,7 +80,8 @@ If Not BridgeReady() Then
     Next
 End If
 
-If Fso.FileExists(JarvisExe) Then
+SignalOpenPanel()
+If Not IsJarvisRunning() And Fso.FileExists(JarvisExe) Then
     WshShell.CurrentDirectory = Fso.GetParentFolderName(JarvisExe)
     WshShell.Run """" & JarvisExe & """", 1, False
 End If
