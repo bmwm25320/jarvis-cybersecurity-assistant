@@ -1,44 +1,51 @@
 {
-  "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
-  "sound": true,
-  "allowActions": true,
-  "skipAllow": false,
-  "voice": true,
-  "backups": true,
-  "fallbacks": [
-    "gemini:gemini-3.1-flash-lite",
-    ""
-  ],
-  "efforts": {
-    "default": "off",
-    "backup1": "off"
-  },
-  "notch": "drop",
-  "keys": {
-    "talk": ["control", "shift"],
-    "summon": "Control+Shift+KeyS",
-    "snap": "Control+Shift+KeyA",
-    "list": "Control+Shift+KeyL"
-  },
-  "muteWhileTalking": true,
-  "autoListen": true,
-  "listenEvery": false,
-  "listenSecs": 3,
-  "lite": false,
-  "wakeWord": true,
-  "size": "default",
-  "look": "jarvis",
-  "voiceMode": "live",
-  "liveVoice": "Charon",
-  "liveModel": "gemini-3.8-live",
-  "replies": "voice",
-  "speechLang": "en",
-  "tts": "voicestudio",
-  "studioSpeak": "full",
-  "studioVoices": {
-    "jarvis": "en-GB-RyanNeural"
-  },
-  "morningBrief": false,
-  "briefTodoist": false
+    "provider":  "gemini",
+    "model":  "gemini-3.5-flash-lite",
+    "sound":  true,
+    "allowActions":  true,
+    "skipAllow":  false,
+    "voice":  true,
+    "backups":  true,
+    "fallbacks":  [
+                      "gemini:gemini-3.1-flash-lite",
+                      ""
+                  ],
+    "efforts":  {
+                    "default":  "off",
+                    "backup1":  "off"
+                },
+    "notch":  "drop",
+    "keys":  {
+                 "talk":  [
+                              "control",
+                              "shift"
+                          ],
+                 "summon":  "Control+Shift+KeyS",
+                 "snap":  "Control+Shift+KeyA",
+                 "list":  "Control+Shift+KeyL"
+             },
+    "muteWhileTalking":  true,
+    "autoListen":  true,
+    "listenEvery":  false,
+    "listenSecs":  3,
+    "lite":  false,
+    "wakeWord":  true,
+    "size":  "default",
+    "look":  "jarvis",
+    "voiceMode":  "live",
+    "liveVoice":  "Charon",
+    "liveModel":  "gemini-3.8-live",
+    "replies":  "voice",
+    "speechLang":  "en",
+    "tts":  "voicestudio",
+    "studioSpeak":  "full",
+    "studioVoices":  {
+                         "jarvis":  "en-GB-RyanNeural"
+                     },
+    "morningBrief":  false,
+    "briefTodoist":  false,
+    "onboarded":  true,
+    "setupVersion":  2,
+    "introDone":  true,
+    "filesAsked":  true
 }
