@@ -35,11 +35,10 @@
   function Download-File([string]$Uri, [string]$OutFile) {
     $curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue
     if ($curl) {
-      & $curl.Source -fsSL $Uri -o $OutFile
-      if ($LASTEXITCODE -ne 0) { throw "Download failed ($LASTEXITCODE): $Uri" }
-    } else {
-      Invoke-WebRequest -Uri $Uri -OutFile $OutFile -UseBasicParsing
+      & $curl.Source -fsSL $Uri -o $OutFile 2>$null
+      if ($LASTEXITCODE -eq 0 -and (Test-Path $OutFile) -and (Get-Item $OutFile).Length -gt 0) { return }
     }
+    Invoke-WebRequest -Uri $Uri -OutFile $OutFile -UseBasicParsing
   }
 
   function Find-Python311Plus {
